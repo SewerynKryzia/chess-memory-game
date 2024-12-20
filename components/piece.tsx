@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import {
   FaChessBishop,
   FaChessKnight,
@@ -8,7 +9,13 @@ import {
   FaQuestion,
 } from "react-icons/fa6";
 
-export default function Piece({ symbol }: { symbol: string }) {
+export default function Piece({
+  className,
+  symbol,
+}: {
+  className?: string;
+  symbol: string;
+}) {
   let icon = null;
 
   switch (symbol) {
@@ -56,7 +63,9 @@ export default function Piece({ symbol }: { symbol: string }) {
   }
 
   return (
-    <span className="inline-block font-mono text-2xl min-[320px]:text-3xl min-[480px]:text-4xl sm:text-5xl">
+    <span
+      className={cn("inline-block font-mono text-2xl sm:text-5xl", className)}
+    >
       {icon}
     </span>
   );

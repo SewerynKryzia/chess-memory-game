@@ -31,7 +31,7 @@ export default function GameControl({
   handleTimeOver,
 }: GameControlProps) {
   return (
-    <div className="flex h-full min-h-full w-full flex-col items-center justify-stretch gap-4 bg-slate-950">
+    <div className="flex h-full min-h-full w-full flex-col items-center justify-stretch gap-0 bg-slate-950">
       <Timer start={start} handleTimeOver={handleTimeOver} />
       <Lifes lifes={lifes} />
       <Score score={score} />
@@ -43,6 +43,9 @@ export default function GameControl({
           reviewSelectedAnswer={reviewSelectedAnswer}
           reviewCorrect={reviewCorrect}
         />
+      )}
+      {!review && !start && (
+        <div className="order-1 flex min-h-20 flex-[2_2_0%] lg:order-4"></div>
       )}
       {!ready && start && <ReadyBtn handleReady={handleReady} />}
     </div>

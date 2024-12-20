@@ -22,20 +22,24 @@ export default function Message({
   return (
     <div
       className={cn(
-        "absolute left-1/2 top-1/2 z-50 flex min-h-[80%] min-w-[80%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-md bg-slate-950/90 text-slate-50",
+        "absolute left-1/2 top-1/2 z-50 flex min-h-full min-w-full -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center bg-slate-950/90 text-slate-50 sm:rounded-md sm:border sm:border-white/50 md:min-h-[80%] md:min-w-[80%]",
         review && "invisible",
       )}
     >
       {isOver && (
         <>
-          <h2 className="my-4 text-2xl font-semibold tracking-wider">
+          <h2 className="my-1 text-base font-semibold tracking-wider sm:my-4 sm:text-2xl">
             GAME OVER
           </h2>
           <LeaderboardInfo score={score} />
         </>
       )}
       {!isOver && <GameInfo />}
-      <StartBtn handleStart={handleStart}>
+      <StartBtn
+        isLoading={isLoading}
+        handleStart={handleStart}
+        className="mb-2"
+      >
         {isLoading ? "Loading..." : isOver ? "New game" : "Start"}
       </StartBtn>
     </div>

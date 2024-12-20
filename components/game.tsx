@@ -158,8 +158,8 @@ export default function Game() {
 
   // render
   return (
-    <div className="m-auto flex flex-wrap items-stretch justify-center py-16 md:max-w-[900px]">
-      <div className="relative flex h-full w-full flex-wrap items-center justify-center md:max-h-[600px] md:max-w-[600px]">
+    <div className="m-auto flex flex-col flex-wrap items-center justify-center py-16 lg:max-w-[900px] lg:flex-row lg:items-stretch">
+      <div className="relative flex h-full max-h-[500px] w-full max-w-[500px] flex-wrap items-center justify-center lg:max-h-[600px] lg:max-w-[600px]">
         <Chessboard
           arrayPosition={arrayPosition}
           currentQuestion={questions && questions[currentQuestion]}
@@ -179,7 +179,7 @@ export default function Game() {
         )}
       </div>
 
-      <div className="flex w-full max-w-[600px] justify-center md:max-w-[300px]">
+      <div className="flex w-full max-w-[500px] justify-center lg:max-w-[300px]">
         <GameControl
           lifes={lifes}
           ready={ready}
@@ -195,7 +195,7 @@ export default function Game() {
         />
       </div>
 
-      <div className="m-2 flex flex-wrap gap-2">
+      <div className="m-2 mt-3 flex flex-wrap items-center justify-center gap-2">
         <Reviews
           reviews={reviews}
           start={start}

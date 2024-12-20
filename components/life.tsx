@@ -1,5 +1,5 @@
 import { FaHeart } from "react-icons/fa";
 
 export default function Life() {
-  return <FaHeart className="text-3xl text-rose-700" />;
+  return <FaHeart className="text-4xl text-rose-700" />;
 }

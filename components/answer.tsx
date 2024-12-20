@@ -29,7 +29,7 @@ export default function Answer({
           (reviewCorrect ? "bg-green-500" : "bg-rose-500"),
       )}
     >
-      <Piece symbol={symbol} />
+      <Piece symbol={symbol} className="text-4xl" />
     </button>
   );
 }

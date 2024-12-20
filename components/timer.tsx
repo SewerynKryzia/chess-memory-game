@@ -38,9 +38,12 @@ export default function Timer({
   const minutes = Math.floor(time / 60);
   const seconds = time % 60;
   return (
-    <div className="flex h-[20%] min-h-16 items-center text-4xl text-slate-50 sm:text-5xl md:min-h-24">
-      {minutes < 10 ? `0${minutes}` : minutes}:
-      {seconds < 10 ? `0${seconds}` : seconds}
+    <div className="order-2 mt-2 flex min-h-16 flex-1 flex-col items-center text-3xl text-slate-50 sm:mb-4 sm:text-5xl lg:order-1 lg:mb-0 lg:mt-8">
+      <span className="text-xs font-semibold">TIME</span>
+      <span>
+        {minutes < 10 ? `0${minutes}` : minutes}:
+        {seconds < 10 ? `0${seconds}` : seconds}
+      </span>
     </div>
   );
 }

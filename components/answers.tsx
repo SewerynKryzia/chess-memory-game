@@ -14,7 +14,7 @@ export default function Answers({
   handleAnswer: (pickedAnswer: number) => void;
 }) {
   return (
-    <div className="flex h-[55%] min-h-24 items-center md:min-h-64">
+    <div className="order-1 flex min-h-20 flex-[2_2_0%] items-center lg:order-4">
       {currentQuestion.answers.map((answer, index) => {
         return (
           <Answer

@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { postScore } from "@/actions/scoreActions";
 import { useState } from "react";
+import Link from "next/link";
 
 const formSchema = z.object({
   nickname: z
@@ -45,7 +46,19 @@ export default function LeaderboardForm({ score }: { score: number }) {
   }
 
   return form.formState.isSubmitSuccessful && !error ? (
-    <span className="text-green-500">Success!</span>
+    <>
+      <span className="text-green-500">Success!</span>
+      <span>
+        Go to the{" "}
+        <Link
+          href="/leaderboard"
+          className="text-sky-600 transition-all hover:underline"
+        >
+          leaderboard
+        </Link>
+        .
+      </span>
+    </>
   ) : (
     <>
       {error && <span className="text-rose-500">{error}</span>}
@@ -77,6 +90,7 @@ export default function LeaderboardForm({ score }: { score: number }) {
             type="submit"
             variant="secondary"
             className="m-auto block w-[90%]"
+            disabled={form.formState.isSubmitting}
           >
             {form.formState.isSubmitting ? "Submitting..." : "Submit"}
           </Button>

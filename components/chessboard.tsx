@@ -51,7 +51,10 @@ export default function Chessboard({
                 (reviewCorrect ? "bg-green-500" : "bg-rose-500"),
             )}
           >
-            <Piece symbol={symbol} />
+            <Piece
+              symbol={symbol}
+              className="min-[320px]:text-3xl min-[480px]:text-4xl"
+            />
             {index > 55 && (
               <span className="absolute -bottom-0.5 left-0 w-full text-center text-sm text-amber-500">
                 {FILES[index - 56]}
